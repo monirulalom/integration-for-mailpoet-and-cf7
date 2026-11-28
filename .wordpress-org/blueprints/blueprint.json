@@ -1,0 +1,52 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "contact-form-7"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "mailpoet"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "integration-for-mailpoet-and-cf7"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nglobal $wpdb;\n\n// Update Site Title\nupdate_option('blogname', 'Integration for MailPoet and CF7 Preview');\n\nif (!defined('WPMU_PLUGIN_DIR')) {\n    define('WPMU_PLUGIN_DIR', WP_CONTENT_DIR . '/mu-plugins');\n}\nif (!file_exists(WPMU_PLUGIN_DIR)) {\n    wp_mkdir_p(WPMU_PLUGIN_DIR);\n}\n\n// Write MU plugin to intercept mail & force active subscribers\n$mu_code = '<?php\nadd_filter(\"pre_wp_mail\", \"__return_true\", 9999);\nadd_filter(\"mailpoet_signup_confirmation_enabled\", \"__return_false\", 9999);\n\nadd_action(\"mailpoet_subscriber_created\", function($subscriber) {\n    global $wpdb;\n    if (!empty($subscriber[\"id\"])) {\n        $wpdb->update(\n            $wpdb->prefix . \"mailpoet_subscribers\",\n            array(\"status\" => \"subscribed\"),\n            array(\"id\" => $subscriber[\"id\"])\n        );\n    }\n}, 10, 1);\n';\n\nfile_put_contents(WPMU_PLUGIN_DIR . '/suppress-mail-errors.php', $mu_code);\n\n// Insert/Update MailPoet Settings directly into database\n$mailpoet_settings_table = $wpdb->prefix . 'mailpoet_settings';\n$now = current_time('mysql');\n\n$settings_data = array(\n    'welcome_wizard_current_step'            => '',\n    'show_congratulate_after_first_newsletter' => '1',\n    'public_id'                              => '419a228d018ea78c83541222fa635ba9',\n    'new_public_id'                          => 'false',\n    'signup_confirmation'                    => 'a:1:{s:22:\"transactional_email_id\";i:1;}',\n    'analytics'                              => 'a:1:{s:7:\"enabled\";s:0:\"\";}',\n    '3rd_party_libs'                         => 'a:1:{s:7:\"enabled\";s:0:\"\";}',\n    'version'                                => '5.34.2',\n    'installed_after_new_domain_restrictions' => '1'\n);\n\nforeach ($settings_data as $name => $value) {\n    $wpdb->replace(\n        $mailpoet_settings_table,\n        array(\n            'name'       => $name,\n            'value'      => $value,\n            'created_at' => $now,\n            'updated_at' => $now\n        ),\n        array('%s', '%s', '%s', '%s')\n    );\n}\n\n// Completely bypass MailPoet setup wizard via PHP API as safety net\nif (class_exists('\\MailPoet\\Settings\\SettingsController')) {\n    try {\n        $settings = \\MailPoet\\Settings\\SettingsController::getInstance();\n        $settings->set('sender', array(\n            'name' => 'Admin',\n            'address' => get_option('admin_email', 'admin@example.com')\n        ));\n        $settings->set('mta_group', 'website');\n        $settings->set('mta', array('method' => 'PHPMail'));\n        $settings->set('signup_confirmation.enabled', false);\n        $settings->set('analytics.enabled', false);\n        $settings->set('show_intro', false);\n    } catch (Exception $e) {}\n}\n\n// Fetch Privacy Policy Page URL\n$privacy_page_url = get_privacy_policy_url();\nif (empty($privacy_page_url)) {\n    $privacy_page_id = get_option('wp_page_for_privacy_policy');\n    if ($privacy_page_id) {\n        $privacy_page_url = get_permalink($privacy_page_id);\n    } else {\n        $privacy_page_url = home_url('/privacy-policy/');\n    }\n}\n\n// Create CF7 Form\nif (class_exists('WPCF7_ContactForm')) {\n    $form_title = 'Contact Form with MailPoet Consent';\n    $form_body = \"<label> Your Name\\n    [text* your-name] </label>\\n\\n<label> Your Email\\n    [email* your-email] </label>\\n\\n<label> Subject\\n    [text* your-subject] </label>\\n\\n<label> Your Message (optional)\\n    [textarea your-message] </label>\\n\\n[mailpoet_signup_consent mailpoet_signup_consent] Subscribe to newsletter, by signing up you agree to the <a href=\\\"\" . esc_url($privacy_page_url) . \"\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Privacy Policy</a> [/mailpoet_signup_consent]\\n\\n[submit \\\"Submit\\\"]\";\n\n    $contact_form = WPCF7_ContactForm::get_template(array('title' => $form_title));\n    $properties = $contact_form->get_properties();\n    $properties['form'] = $form_body;\n    $contact_form->set_properties($properties);\n    $form_id = $contact_form->save();\n\n    // Fetch MailPoet List ID\n    $list_id = 1;\n    if (class_exists('\\MailPoet\\API\\API')) {\n        try {\n            $mailpoet_api = \\MailPoet\\API\\API::MP('v1');\n            $lists = $mailpoet_api->getLists();\n            if (!empty($lists)) {\n                $list_id = (int)$lists[0]['id'];\n            }\n        } catch (Exception $e) {}\n    }\n\n    // Config integration table\n    $table_name = $wpdb->prefix . 'integration_for_mailpoet_and_cf7_form_configs';\n    $mapping_data = array(\n        'email'      => 'your-email',\n        'first_name' => 'your-name'\n    );\n\n    $wpdb->replace(\n        $table_name,\n        array(\n            'form_id'       => $form_id,\n            'field_mapping' => wp_json_encode($mapping_data),\n            'list_ids'      => wp_json_encode(array((string)$list_id)),\n            'created_at'    => $now,\n            'updated_at'    => $now\n        ),\n        array('%d', '%s', '%s', '%s', '%s')\n    );\n\n    // Generate correct Integration Settings URL with action nonce and form ID\n    $nonce = wp_create_nonce('integration_for_mailpoet_and_cf7_settings_nonce');\n    $integration_config_url = admin_url('admin.php?page=integration-for-mailpoet-and-cf7-settings&cf7_form_id=' . $form_id . '&_wpnonce=' . $nonce);\n\n    // Admin links\n    $cf7_edit_url = admin_url('admin.php?page=wpcf7&post=' . $form_id . '&action=edit');\n    $mailpoet_subscribers_url = admin_url('admin.php?page=mailpoet-subscribers');\n\n    // Instructions banner\n    $instructions_html = '<!-- wp:html -->\n<div style=\"background: #f0f7ff; border: 1px solid #0073aa; border-left-width: 4px; padding: 16px; margin-bottom: 24px; border-radius: 4px;\">\n    <h3 style=\"margin-top: 0; color: #0073aa;\">🚀 How to Test This Live Preview</h3>\n    <ol style=\"margin-bottom: 12px; padding-left: 20px;\">\n        <li>Fill out and submit the form below with a test email address and check the consent box.</li>\n        <li>Check <a href=\"' . esc_url($mailpoet_subscribers_url) . '\" target=\"_blank\">MailPoet Subscribers</a> to verify the email was automatically added to your list.</li>\n    </ol>\n    <p style=\"margin-bottom: 0;\">\n        <strong>Quick Admin Links:</strong>\n        <a href=\"' . esc_url($cf7_edit_url) . '\" target=\"_blank\" style=\"margin-left: 8px; text-decoration: underline;\">Edit CF7 Form</a> |\n        <a href=\"' . esc_url($integration_config_url) . '\" target=\"_blank\" style=\"margin-left: 4px; text-decoration: underline;\">Integration Settings</a>\n    </p>\n</div>\n<!-- /wp:html -->';\n\n    // Create Contact Us page\n    wp_insert_post(array(\n        'post_title'   => 'Contact Us',\n        'post_content' => $instructions_html . '<!-- wp:shortcode -->[contact-form-7 id=\"' . $form_id . '\" title=\"' . $form_title . '\"]<!-- /wp:shortcode -->',\n        'post_status'  => 'publish',\n        'post_type'    => 'page'\n    ));\n}\n"
+    }
+  ],
+  "landingPage": "/contact-us"
+}
