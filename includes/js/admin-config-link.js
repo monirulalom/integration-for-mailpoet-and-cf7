@@ -14,22 +14,28 @@
         return;
     }
 
-    var insertionPoint = heading.nextElementSibling;
-    while (
-        insertionPoint &&
-        (!insertionPoint.classList ||
-            !insertionPoint.classList.contains("page-title-action"))
-        ) {
-        insertionPoint = insertionPoint.nextElementSibling;
+    // Find the last .page-title-action sibling (excluding our own link) before the hr.wp-header-end.
+    var allButtons = editorWrap.querySelectorAll("a.page-title-action, button.page-title-action");
+    var lastButton = null;
+    for (var i = 0; i < allButtons.length; i++) {
+        if (allButtons[i] !== link) {
+            lastButton = allButtons[i];
+        }
     }
 
-    if (insertionPoint && insertionPoint.parentNode) {
-        insertionPoint.parentNode.insertBefore(
-            link,
-            insertionPoint.nextSibling
-        );
+    // Clear any inline styles so WordPress CSS handles display/positioning naturally.
+    link.style.cssText = "";
+
+    if (lastButton && lastButton.parentNode) {
+        // Clone a text-node space to match surrounding whitespace, then insert link.
+        var space = document.createTextNode(" ");
+        lastButton.parentNode.insertBefore(space, lastButton.nextSibling);
+        lastButton.parentNode.insertBefore(link, space.nextSibling);
         return;
     }
 
-    heading.parentNode.insertBefore(link, heading.nextSibling);
+    // Fallback: insert right after the h1 heading.
+    var space = document.createTextNode(" ");
+    heading.parentNode.insertBefore(space, heading.nextSibling);
+    heading.parentNode.insertBefore(link, space.nextSibling);
 })();

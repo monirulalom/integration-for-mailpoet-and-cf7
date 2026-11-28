@@ -109,7 +109,7 @@ class Integration_For_MailPoet_And_CF7_Admin {
 	 * @since 1.0.0
 	 */
 	public function enqueue_assets( $hook_suffix ) {
-		if ( $hook_suffix !== "toplevel_page_wpcf7" ) {
+		if ( strpos( $hook_suffix, "wpcf7" ) === false ) {
 			return;
 		}
 
@@ -178,6 +178,7 @@ class Integration_For_MailPoet_And_CF7_Admin {
                     id="integration-mailpoet-config-link"
                     class="page-title-action"
                     href="<?php echo esc_url( $configure_url ); ?>"
+                    style="display:none;"
             >
 				<?php esc_html_e(
 					"Configure in MailPoet",
