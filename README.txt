@@ -3,9 +3,9 @@ Contributors: monirulalom
 Donate link: https://monirulalom.com/
 Tags: contact form 7, mailpoet, newsletter, subscribers, field mapping
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,10 @@ In a custom database table:
 
 == Changelog ==
 
+= 1.0.1 =
+
+Tested up to: 7.0
+
 = 1.0.0 =
 
 * Initial stable release
@@ -90,6 +94,10 @@ In a custom database table:
 * Dedicated custom table for error logs
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+
+Tested up to: 7.0
 
 = 1.0.0 =
 

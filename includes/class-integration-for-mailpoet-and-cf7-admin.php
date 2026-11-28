@@ -350,7 +350,7 @@ class Integration_For_MailPoet_And_CF7_Admin {
 		$contact_form,
 		$data,
 		$context,
-    ) {
+	) {
 		if ( $context !== "save" ) {
 			return;
 		}
@@ -1162,7 +1162,7 @@ class Integration_For_MailPoet_And_CF7_Admin {
 		$mailpoet_fields,
 		$cf7_fields,
 		$mailpoet_lists,
-    ) {
+	) {
 		if ( ! $this->is_valid_save_mapping_request() ) {
 			return false;
 		}

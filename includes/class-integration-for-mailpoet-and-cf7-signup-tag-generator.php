@@ -444,7 +444,7 @@ class Integration_For_MailPoet_And_CF7_Signup_Tag_Generator {
 	public function register_config_validator_error_code(
 		$error_codes,
 		$contact_form = null,
-    ) {
+	) {
 		if ( ! is_array( $error_codes ) ) {
 			$error_codes = [];
 		}
