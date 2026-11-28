@@ -1,0 +1,301 @@
+# Copyright (C) 2026 Md Monirul Alom
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Integration for MailPoet and CF7 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/integration-for-mailpoet-and-cf7\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-17T13:13:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: integration-for-mailpoet-and-cf7\n"
+
+#. Plugin Name of the plugin
+#: integration-for-mailpoet-and-cf7.php
+msgid "Integration for MailPoet and CF7"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: integration-for-mailpoet-and-cf7.php
+msgid "https://monirulalom.com"
+msgstr ""
+
+#. Description of the plugin
+#: integration-for-mailpoet-and-cf7.php
+msgid "Connect Contact Form 7 with MailPoet. Map form fields, capture newsletter consent, and add subscribers to selected lists from your CF7 forms."
+msgstr ""
+
+#. Author of the plugin
+#: integration-for-mailpoet-and-cf7.php
+msgid "Md Monirul Alom"
+msgstr ""
+
+#. Author URI of the plugin
+#: integration-for-mailpoet-and-cf7.php
+msgid "https://monirulalom.com/"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:51
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:52
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:584
+msgid "CF7 Integration"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:209
+msgid "Configure in MailPoet"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:217
+msgid "Consent tag added. Configure MailPoet mapping for this form."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:495
+msgid "You are not allowed to access this page."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:526
+msgid "Add a [mailpoet_signup_consent] tag to this form before saving MailPoet mapping."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:532
+msgid "Only one [mailpoet_signup_consent] tag is allowed in a form. Remove extra tags before saving MailPoet mapping."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:545
+msgid "Field mapping saved."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:552
+msgid "Could not save mapping. Please try again."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:588
+msgid "Select a Contact Form 7 form and map its fields to MailPoet subscriber fields."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:607
+msgid "No Contact Form 7 forms found."
+msgstr ""
+
+#. translators: %s: Contact Form 7 form title or fallback form identifier.
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:623
+#, php-format
+msgid "Configure: %s"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:634
+msgid "Back to Form List"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:641
+msgid "This form does not contain a [mailpoet_signup_consent] tag. Add that tag in Contact Form 7 before configuring MailPoet mapping."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:646
+msgid "This form has multiple [mailpoet_signup_consent] tags. Keep only one tag before configuring MailPoet mapping."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:657
+msgid "Edit Form in Contact Form 7"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:668
+msgid "No mappable fields were found in the selected form."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:687
+msgid "MailPoet Lists"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:693
+msgid "No MailPoet lists found. Create a list first in MailPoet."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:718
+msgid "MailPoet Field"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:722
+msgid "CF7 Field"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:741
+msgid "Not mapped"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:765
+msgid "Save Mapping"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:775
+msgid "Select a form from the table above to configure integration."
+msgstr ""
+
+#. translators: %d: Contact Form 7 form ID.
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:806
+#, php-format
+msgid "Form #%d"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:907
+msgid " (Required)"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:972
+msgid "Email"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:976
+msgid "First Name"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:983
+msgid "Last Name"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1074
+msgid "(email)"
+msgstr ""
+
+#. translators: %s: comma-separated required fields
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1249
+#, php-format
+msgid "Please map all required MailPoet fields: %s."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1264
+msgid "MailPoet Email is required and must be mapped to a CF7 email field."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1275
+msgid "This CF7 form has no email field tag. Add an [email] or [email*] field and map MailPoet Email to it."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1290
+msgid "MailPoet Email must be mapped to a CF7 email-type field."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1323
+msgid "Configuration store is not available."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1337
+msgid "Could not persist form configuration in database table."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1419
+msgid "CF7 Forms"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1426
+msgid "Form"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1430
+msgid "Action"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1472
+msgid "Editing"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1473
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1478
+msgid "Configure"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1482
+msgid "Add a [mailpoet_signup_consent] tag to this form first."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1487
+msgid "Only one [mailpoet_signup_consent] tag is allowed. Remove extra consent tags."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1496
+msgid "Edit Form"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1557
+msgid "Last Error Logs"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1564
+msgid "Time"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1568
+msgid "Status"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-admin.php:1572
+msgid "Details"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:39
+msgid "MailPoet signup checkbox"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:197
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:378
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:495
+msgid "Only one [mailpoet_signup_consent] tag is allowed in a form."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:227
+msgid "You must agree before submitting."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:721
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:917
+msgid "Subscribe to newsletter, by signing up you agree to the"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:725
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:926
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:738
+msgid "MailPoet signup consent checkbox generator"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:746
+msgid "Generates a required consent checkbox with a privacy policy link."
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:764
+msgid "MailPoet signup consent"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:771
+msgid "Field name"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:784
+msgid "Consent text"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:799
+msgid "Privacy policy page"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:804
+msgid "Select a page"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:819
+msgid "Or enter a custom privacy policy URL:"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:833
+msgid "Privacy link text"
+msgstr ""
+
+#: includes/class-integration-for-mailpoet-and-cf7-signup-tag-generator.php:848
+msgid "Generated condition"
+msgstr ""
