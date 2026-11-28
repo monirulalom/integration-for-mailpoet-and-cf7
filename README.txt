@@ -5,7 +5,7 @@ Tags: contact form 7, mailpoet, newsletter, subscribers, field mapping
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ In a custom database table:
 `{wp_prefix}integration_for_mailpoet_and_cf7_sync_logs`
 
 == Changelog ==
+
+= 1.0.2 =
+
+Added required field option
 
 = 1.0.1 =
 

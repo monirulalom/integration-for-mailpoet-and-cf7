@@ -629,6 +629,7 @@ class Integration_For_MailPoet_And_CF7_Signup_Tag_Generator {
 			$privacy_url,
 		) {
 			$tgg->print( "field_type", [
+				"with_required"  => true,
 				"select_options" => [
 					"mailpoet_signup_consent" => __(
 						"MailPoet signup consent",
