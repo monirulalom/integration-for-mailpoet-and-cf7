@@ -182,6 +182,23 @@ class Integration_For_MailPoet_And_CF7 {
 			20,
 			1,
 		);
+		$plugin_basename = plugin_basename(
+			dirname( __DIR__ ) . "/integration-for-mailpoet-and-cf7.php",
+		);
+		$this->loader->add_filter(
+			"plugin_action_links_" . $plugin_basename,
+			$plugin_admin,
+			"add_plugin_action_links",
+			10,
+			1,
+		);
+		$this->loader->add_filter(
+			"plugin_row_meta",
+			$plugin_admin,
+			"add_plugin_row_meta",
+			10,
+			2,
+		);
 	}
 
 	/**

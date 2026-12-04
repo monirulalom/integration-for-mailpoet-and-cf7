@@ -1,0 +1,98 @@
+.ifmc-admin-layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 24px;
+	margin-top: 16px;
+}
+
+.ifmc-admin-main {
+	flex: 1 1 600px;
+	min-width: 0;
+}
+
+.ifmc-admin-sidebar {
+	flex: 0 0 300px;
+	max-width: 100%;
+}
+
+@media screen and (max-width: 960px) {
+	.ifmc-admin-sidebar {
+		flex: 1 1 100%;
+	}
+}
+
+.ifmc-agency-card {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.ifmc-agency-badge {
+	display: inline-block;
+	background: #f0f6fc;
+	color: #2271b1;
+	border: 1px solid #c5d9ed;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 2px 8px;
+	text-transform: uppercase;
+	margin-bottom: 10px;
+}
+
+.ifmc-agency-card h2 {
+	font-size: 16px;
+	line-height: 1.4;
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+.ifmc-agency-card p {
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 0 0 12px;
+}
+
+.ifmc-agency-list {
+	margin: 0 0 16px;
+	padding-left: 18px;
+	color: #3c434a;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.ifmc-agency-list li {
+	margin-bottom: 4px;
+}
+
+.ifmc-agency-cta.button-primary {
+	display: block;
+	text-align: center;
+	width: 100%;
+	box-sizing: border-box;
+	height: auto;
+	padding: 6px 12px;
+}
+
+.ifmc-agency-footer {
+	border-top: 1px solid #f0f0f1;
+	color: #646970;
+	font-size: 12px;
+	margin-top: 14px;
+	padding-top: 12px;
+}
+
+.ifmc-agency-footer a {
+	text-decoration: none;
+}
+
+.ifmc-error-help {
+	color: #50575e;
+	font-size: 13px;
+	margin-top: 10px;
+}

@@ -31,6 +31,10 @@ Key behavior:
 * A form must contain exactly one `mailpoet_signup_consent` tag for configuration
 * Error logs are stored in a dedicated custom database table
 
+= Need Web development, Custom Software, eCommerce, POS, or AI Development? =
+
+This plugin is maintained by [dokkho.dev](https://dokkho.dev/?utm_source=wp-org&utm_medium=readme&utm_campaign=integration-for-mailpoet-and-cf7), a software development agency specializing in custom software, eCommerce & WooCommerce platforms, POS systems, AI integrations, and WordPress/CF7 workflows.
+
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/` or install it from your deployment workflow.
