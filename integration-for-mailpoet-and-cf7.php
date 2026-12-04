@@ -16,7 +16,7 @@
  * Plugin Name:       Integration for MailPoet and CF7
  * Plugin URI:        https://monirulalom.com
  * Description:       Connect Contact Form 7 with MailPoet. Map form fields, capture newsletter consent, and add subscribers to selected lists from your CF7 forms.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Author:            Md Monirul Alom
  * Author URI:        https://monirulalom.com/
  * License:           GPL-2.0+
@@ -36,7 +36,7 @@ if ( ! defined( "WPINC" ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( "INTEGRATION_FOR_MAILPOET_AND_CF7_VERSION", "1.0.4" );
+define( "INTEGRATION_FOR_MAILPOET_AND_CF7_VERSION", "1.0.5" );
 
 /**
  * The code that runs during plugin activation.
